@@ -1,53 +1,57 @@
-<p align="center"><img src="assets/capa.png" width="100%" alt="TH Promoções Gamer: preço de verdade em setup gamer"></p>
+<p align="center"><img src="assets/cover.png" width="100%" alt="TH Promoções Gamer: real prices for gaming setups"></p>
 
 # Tbot
 
-Robô que encontra ofertas de setup gamer, confere se o desconto é real e publica sozinho. Funciona todos os dias desde dezembro de 2026 no canal **TH Promoções Gamer**.
+A bot that finds gaming deals, checks whether the discount is real, and posts them on its own. It has been running every day since December 2026 for **TH Promoções Gamer**, a Brazilian deals channel.
 
-**[Abrir o site do canal](https://th-promocoes-gamer.vercel.app/)**
+**[Visit the channel's website](https://th-promocoes-gamer.vercel.app/)** (in Portuguese)
 
-> Esta página mostra como o projeto funciona. O código fica em um repositório privado, porque a automação está em uso.
+<p align="center"><img src="assets/tbot-run.webp" width="100%" alt="Terminal showing a Tbot run: four searches, a price history falling from R$ 642 to R$ 304, and one deal posted"></p>
 
-## O que ele faz
+<p align="center"><sub>A real run from December 25, translated: 348 products found, 5 kept, 1 posted.</sub></p>
 
-- **Ofertas:** de hora em hora, das 9h às 23h, busca produtos no AliExpress e publica uma oferta no Telegram.
-- **Vídeos:** 3 vezes por dia, monta um vídeo curto com roteiro, narração, legenda e música, e publica no YouTube.
-- **Avisos:** se uma rodada de ofertas falha, manda uma mensagem para o meu Telegram pessoal.
+> This page shows how the project works. The code lives in a private repository because the bot is in production.
 
-## Como funciona
+## What it does
+
+- **Deals:** every hour from 9 AM to 11 PM, it searches AliExpress and posts at most one deal on Telegram.
+- **Videos:** three times a day, it creates a short video with script, voice-over, captions and music, then uploads it to YouTube.
+- **Alerts:** if a run fails, it lets me know.
+
+## How it works
 
 ```mermaid
 flowchart TD
-    A[Busca no AliExpress] --> B{Nota e vendas boas?}
-    B -- não --> X[Descarta]
-    B -- sim --> C[Compara com o histórico de preço]
-    C --> D[Estima o imposto de importação]
-    D --> E[Publica no Telegram]
-    C --> F[Escolhe 3 produtos para o vídeo]
-    F --> G[Roteiro, voz e animação]
-    G --> H[Publica no YouTube]
+    A[Search AliExpress] --> B{Good rating and sales?}
+    B -- no --> X[Discard]
+    B -- yes --> C[Compare with price history]
+    C --> D[Estimate import tax]
+    D --> E[Post on Telegram]
+    C --> F[Pick 3 products for the video]
+    F --> G[Script, voice and animation]
+    G --> H[Upload to YouTube]
 ```
 
-## Problemas que ele resolve
+## Problems it solves
 
-**Desconto que não é desconto.** Quase tudo na loja aparece com cerca de 50% OFF. O robô guarda os preços que já viu e só chama de promoção o que caiu de verdade ou está bem acima do desconto normal da categoria.
+**Fake discounts.** Almost everything in the store shows up as 50% off. The bot remembers the prices it has seen and only calls something a deal if the price really dropped or the discount is well above normal for that category.
 
-**Imposto escondido.** O preço da loja nem sempre é o que se paga. Cada oferta sai com uma estimativa do imposto, calculada com a cotação mais recente do dólar.
+**Hidden taxes.** The store price isn't always what you pay. Every deal comes with an import tax estimate based on the latest dollar rate.
 
-**Falta de energia no meio de um envio.** Todo envio é anotado no banco antes de acontecer. Quando o computador volta, o robô sabe onde parou e não publica a mesma coisa duas vezes.
+**Power cuts in the middle of a post.** Every post is logged in the database before it goes out. When the computer comes back, the bot knows where it stopped and doesn't post the same thing twice.
 
-## Tecnologias
+## Tech stack
 
-| Parte | Ferramentas |
+| Part | Tools |
 |---|---|
-| Robô | Python, SQLite |
-| Vídeo | Remotion, React, TypeScript |
-| Voz | ElevenLabs |
-| Publicação | APIs do AliExpress, do Telegram e do YouTube |
-| Site | Vercel |
+| Bot | Python, SQLite |
+| Video | Remotion, React, TypeScript |
+| Voice | ElevenLabs |
+| Publishing | AliExpress, Telegram and YouTube APIs |
+| Website | Vercel |
 
-## Quem faz
+## Who makes it
 
-Projeto de [Thales](https://github.com/thalysonluizfernandes), estudante de Engenharia de Software. Eu decido o que construir, defino as regras e aprovo o que muda. O código é escrito com o Claude Code.
+Built by [Thales](https://github.com/thalysonluizfernandes), a software engineering student. I decide what to build, set the rules and approve every change. The code is written with Claude Code.
 
-Alguns links de produtos publicados no canal são de afiliado.
+Some product links posted on the channel are affiliate links.
