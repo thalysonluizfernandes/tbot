@@ -48,6 +48,6 @@ flowchart TD
 
 ## Quem faz
 
-Projeto de [Thalyson Luiz](https://github.com/thalysonluizfernandes), estudante de Engenharia de Software. Eu decido o que construir, defino as regras e aprovo o que muda. O código é escrito com o Claude Code.
+Projeto de [Thales](https://github.com/thalysonluizfernandes), estudante de Engenharia de Software. Eu decido o que construir, defino as regras e aprovo o que muda. O código é escrito com o Claude Code.
 
 Alguns links de produtos publicados no canal são de afiliado.
